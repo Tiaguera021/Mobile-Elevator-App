@@ -35,30 +35,12 @@
             android:textStyle="bold" />
     </FrameLayout>
 
-    <!-- Botão 1 -->
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btn1"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:layout_marginTop="32dp"
-        android:background="@drawable/button_gradient"
-        android:elevation="8dp"
-        android:stateListAnimator="@null"
-        android:text="1"
-        android:textColor="#FFFFFF"
-        android:textSize="36sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/btn2"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/cardDisplay"
-        app:layout_constraintVertical_chainStyle="spread" />
-
     <!-- Botão 2 -->
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btn2"
         android:layout_width="100dp"
         android:layout_height="100dp"
+        android:layout_marginTop="32dp"
         android:background="@drawable/button_gradient"
         android:elevation="8dp"
         android:stateListAnimator="@null"
@@ -66,12 +48,31 @@
         android:textColor="#FFFFFF"
         android:textSize="36sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/btn3"
+        app:layout_constraintBottom_toTopOf="@+id/btn1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btn1" />
+        app:layout_constraintTop_toBottomOf="@+id/cardDisplay"
+        app:layout_constraintVertical_chainStyle="spread" />
+
+    <!-- Botão 1 -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn1"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/button_gradient"
+        android:elevation="8dp"
+        android:stateListAnimator="@null"
+        android:text="1"
+        android:textColor="#FFFFFF"
+        android:textSize="36sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn2" />
 
     <!-- Botão 3 -->
+    <!--
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btn3"
         android:layout_width="100dp"
@@ -87,6 +88,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btn2" />
+        app:layout_constraintTop_toBottomOf="@+id/btn1" />
+    -->
 
 </androidx.constraintlayout.widget.ConstraintLayout>

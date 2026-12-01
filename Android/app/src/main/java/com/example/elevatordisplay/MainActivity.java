@@ -20,11 +20,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         cardDisplay = findViewById(R.id.tvDisplay);
         btn1 = findViewById(R.id.btn1);
         btn2 = findViewById(R.id.btn2);
-        btn3 = findViewById(R.id.btn3);
 
         btn1.setOnClickListener(this);
         btn2.setOnClickListener(this);
-        btn3.setOnClickListener(this);
 
         network = new Network(this);
         network.connect();
@@ -36,10 +34,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
         if (id == R.id.btn1){
             network.requestFloor("1");
-        } else if (id == R.id.btn2){
+        } else if (id == R.id.btn2) {
             network.requestFloor("2");
-        } else if (id == R.id.btn3){
-            network.requestFloor("3");
         }
 
     }
