@@ -11,6 +11,6 @@ void setupMqtt(const char* ssid, const char* password, FloorCommandCallback call
 void handleMqtt();
 
 // Publish the new floor, so it can be updated on the phone too
-void publishCurrentFloor(int floor);
+void publishCurrentFloor(int floor, const char* dir = "IDLE");
 
 #endif

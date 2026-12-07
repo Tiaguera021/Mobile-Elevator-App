@@ -31,6 +31,13 @@ bool isMoving = false;
 void onMotorStatusChanged(int floor, ElevatorDirection dir){
   updateDisplay(floor, dir);
   setLedState(floor, dir);
+
+  const char* dirStr = "IDLE";
+  if (dir == DIR_UP) dirStr = "UP";
+  else if (dir == DIR_DOWN) dirStr = "DOWN";
+  else if (dir == DIR_ERROR) dirStr = "ERROR";
+
+  publishCurrentFloor(floor, dirStr);
 }
 
 void onMotorTick(){

@@ -65,9 +65,9 @@ void handleMqtt() {
   client.loop();
 }
 
-void publishCurrentFloor(int floor) {
+void publishCurrentFloor(int floor, const char* dir) {
   if (client.connected()) {
-    String payload = String(floor);
+    String payload = String(floor) + ":" + String(dir);
     client.publish(SECRET_TOPIC_STATUS, payload.c_str(), true);
     Serial.println("Published current floor: " + payload);
   }
