@@ -6,14 +6,25 @@ static int motorPin2;
 
 static int floorSensors [3];
 
+static MotorStatusCallback onStatusChange = nullptr;
+static MotorTickCallback onTick = nullptr;
+
 // Some sensors may invert the logic to indicate that the magnet has been detected
 const int SENSOR_TRIGGERED[3] = {LOW, HIGH, HIGH};
 
 const int MAX_TRAVEL_TIME = 10000;
 
-void setupMotor(int pin1, int pin2, int s1, int s2, int s3){
+static void notifyStatus(int floor, ElevatorDirection dir){
+  if (onStatusChange != nullptr){
+      onStatusChange(floor, dir);
+  }
+}
+
+void setupMotor(int pin1, int pin2, int s1, int s2, int s3, MotorStatusCallback callback, MotorTickCallback tickCb){
   motorPin1 = pin1;
   motorPin2 = pin2;
+  onStatusChange = callback;
+  onTick = tickCb;
 
   floorSensors[0] = s1;
   floorSensors[1] = s2;
@@ -70,24 +81,36 @@ int initMotor(int currentLevel, int desiredLevel){
     Serial.println("Going Up!");
     digitalWrite(motorPin1, HIGH);
     digitalWrite(motorPin2, LOW);
+    notifyStatus(position, DIR_UP);
   } else if (position > destiny) {
     Serial.println("Goind Down!");
     digitalWrite(motorPin1, LOW);
     digitalWrite(motorPin2, HIGH);
+    notifyStatus(position, DIR_DOWN);
   }
 
   unsigned long startTime = millis();
 
   while(digitalRead(targetSensorPin) != targetState){
+    if (onTick != nullptr){
+      onTick();
+    }
+
+    if (destiny != 2 && digitalRead(floorSensors[1]) == SENSOR_TRIGGERED[1]){
+      notifyStatus(2, (position < destiny) ? DIR_UP : DIR_DOWN);
+    }
+
     if (millis() - startTime > MAX_TRAVEL_TIME){
       stopMotor();
       Serial.println("ERROR: Timeout! Sensor not reached!");
-      return 0;
+      notifyStatus(position, DIR_ERROR);
+      return 3;
     }
     delay(5); // A pause for stability and to avoid ESP32 watchdog
   }
 
   stopMotor();
   Serial.println("You have reached your floor!");
+  notifyStatus(destiny, DIR_IDLE);
   return destiny;
 }
