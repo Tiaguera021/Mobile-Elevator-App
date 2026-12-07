@@ -6,7 +6,11 @@
 const int MOTOR_PIN_1 = 25;
 const int MOTOR_PIN_2 = 26;
 
-int currentFloor = 0;
+const int SENSOR_PIN_1 = 19;
+const int SENSOR_PIN_2 = 18;
+const int SENSOR_PIN_3 = 21;
+
+int currentFloor = 1;
 
 void onFloorRequested(int targetFloor){
   Serial.printf("Request received: move from %d to %d\n", currentFloor, targetFloor);
@@ -18,7 +22,7 @@ void onFloorRequested(int targetFloor){
 void setup() {
   Serial.begin(115200);
   
-  setupMotor(MOTOR_PIN_1, MOTOR_PIN_2);
+  setupMotor(MOTOR_PIN_1, MOTOR_PIN_2, SENSOR_PIN_1, SENSOR_PIN_2, SENSOR_PIN_3);
   setupMqtt(SECRET_WIFI_SSID, SECRET_WIFI_PASS, onFloorRequested);
 
   handleMqtt();

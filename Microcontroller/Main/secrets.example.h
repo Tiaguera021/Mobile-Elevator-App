@@ -7,7 +7,7 @@ static const char* SECRET_WIFI_PASS = "Your internet password here";
 
 static const char* SECRET_BROKER_LINK = "The server adress of your broker MQTT";
 static const int SECRET_BROKER_PORT = 0;
-static const char* SECRET_TOPIC_COMMAND = "The publish command directory. Example: test/move_elevator";
-static const char* SECRET_TOPIC_STATUS = "The subscribe command directory. Example: test/watch_elevator";
+static const char* SECRET_TOPIC_COMMAND = "The publish command topic. Example: test/move_elevator";
+static const char* SECRET_TOPIC_STATUS = "The subscribe command topic. Example: test/watch_elevator";
 
 #endif
